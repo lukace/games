@@ -28,3 +28,4 @@ a:active b { transform: translateY(4px); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { a, a::before, b { transition: none; } }
 /* small screens: slide the picture along so Santa stands beside the button, not behind it */
 @media (orientation: portrait), (max-height: 480px) { .santa-dogs::before { inset: -3% -7% -32% -28%; } }
+footer { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; color: var(--paper); font-size: 19px; line-height: 1; text-shadow: 0 2px 0 var(--shade); pointer-events: none; }

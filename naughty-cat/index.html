@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Naughty Cat</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 4l7 5h8l7-5v15a11 10 0 0 1-22 0z' fill='%23e58c42'/><circle cx='12' cy='17' r='2'/><circle cx='20' cy='17' r='2'/></svg>" />
+  <script type="module" crossorigin src="./assets/index-47TaxW71.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-9G4vUdLH.css">
+</head>
+<body>
+  <canvas id="view" aria-label="A little fish shop by the water, with a cat"></canvas>
+  <div id="pops" aria-hidden="true"></div>
+
+  <button id="listbtn" class="round small" aria-label="Show or hide the list" aria-expanded="false">
+    <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+  </button>
+  <button id="mute" class="round small" aria-label="Sound on or off" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16.5 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg>
+  </button>
+  <section id="list" aria-label="Naughty list">
+    <div class="note" id="todo"><h2>To do</h2><ul></ul><button id="restart">Start again</button></div>
+    <div class="note" id="arty" hidden><h2>The painter</h2><ul></ul></div>
+    <div class="note" id="bookish" hidden><h2>The library</h2><ul></ul></div>
+  </section>
+
+  <div id="cheer" role="status"></div>
+
+  <div id="card" hidden>
+    <h2>Library card</h2>
+    <svg viewBox="0 0 120 110" aria-hidden="true"><path d="M8 6h104v98H8z" fill="#d6e6e1"/><path d="M26 104c-3-26 10-34 34-34s37 8 34 34z" fill="#e58c42"/><path d="M28 14l20 13h24l20-13v32c0 32-64 32-64 0z" fill="#e58c42"/><path d="M52 27l3 13M60 26v14M68 27l-3 13" stroke="#c56d2b" stroke-width="4"/><circle cx="46" cy="48" r="4.500"/><circle cx="74" cy="48" r="4.500"/><ellipse cx="60" cy="59" rx="12" ry="8" fill="#fbf0dc"/><circle cx="60" cy="56" r="3" fill="#d97a78"/></svg>
+    <p>Name: <b>Cat</b></p><p>Due back: <b>never</b></p>
+    <span>Borrowed!</span>
+  </div>
+
+  <div id="pad">
+    <button data-act="paw" class="round" aria-label="Paw"><svg viewBox="0 0 24 24" class="fill"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5.500" cy="11" r="2"/><circle cx="9.500" cy="7" r="2"/><circle cx="14.500" cy="7" r="2"/><circle cx="18.500" cy="11" r="2"/></svg><b>Paw</b><kbd>F</kbd><span id="offtip" hidden></span></button>
+    <button data-act="grab" class="round" aria-label="Grab or drop"><svg viewBox="0 0 24 24" class="fill"><path d="M2 12c4-6 10-6 14-1l5-4v10l-5-4c-4 5-10 5-14-1z"/></svg><b>Grab</b><kbd>E</kbd></button>
+    <button data-act="meow" class="round big" aria-label="Meow"><svg viewBox="0 0 24 24" class="fill"><path d="M4 3l5 4h6l5-4v11a8 7.500 0 0 1-16 0z"/></svg><b>Meow</b><kbd>Space</kbd></button>
+  </div>
+
+  <div id="title">
+    <h1>Naughty Cat</h1>
+    <button id="play">Play</button>
+    <p class="how"><span class="keys"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or tap to walk</span></p>
+  </div>
+  <div id="end" hidden><h2>What a good cat.</h2><div><button id="more">Keep playing</button><button id="again">Start again</button></div></div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+/* The look the games share: Patrick Hand, dark ink on warm paper, round buttons with a flat shadow, a small bounce. */
+@font-face { font-family: 'Patrick Hand'; src: url(patrick-hand.woff2) format('woff2'); font-display: swap; }
+:root { --ink: #38323a; --paper: #fbf4e6; --shade: #38323a55; --bounce: cubic-bezier(.3, 1.5, .5, 1); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { overflow: hidden; background: var(--ink); color: var(--ink); font-family: 'Patrick Hand', 'Comic Sans MS', cursive; }
+h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+main { display: flex; height: 100%; gap: 8px; background: var(--paper); }
+a { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: max(7vh, 20px) 20px 20px; color: var(--paper); text-align: center; text-decoration: none; transition: flex-grow .5s var(--bounce); }
+a::before { content: ''; position: absolute; inset: 0; background: var(--art) var(--at, 50% 50%) / cover; transition: transform .6s ease-out; }
+a > * { position: relative; }
+.santa-dogs { --at: 38% 60%; --go: #d8453e; --tint: #6d66a0; } .naughty-cat { --at: 34% 100%; --go: #e58c42; --tint: #41583f; }
+a::after { content: ''; position: absolute; inset: 0 0 45%; background: linear-gradient(var(--tint), transparent); opacity: .88; }
+h2, p, b { z-index: 1; margin: 0; font-weight: 400; }
+h2 { font-size: clamp(48px, 7.6vw, 124px); line-height: 1.12; text-shadow: 0 5px 0 var(--shade); }
+p { max-width: 24ch; font-size: clamp(20px, 2vw, 28px); line-height: 1.15; text-wrap: balance; text-shadow: 0 2px 0 var(--shade); }
+b { margin-top: 4px; padding: 10px 44px; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 34px; line-height: 1.2; box-shadow: 0 5px 0 var(--shade); transition: transform .2s var(--bounce); }
+a.on { flex-grow: 1.35; outline: 0; } a.on::before { transform: scale(1.04); }
+a.on b { background: var(--go); color: var(--ink); transform: scale(1.08); }
+a:focus-visible b { outline: 4px solid #fff; outline-offset: 4px; }
+a:active b { transform: translateY(4px); box-shadow: none; }
+@media (orientation: portrait) {
+  main { flex-direction: column; } a { gap: 8px; padding-top: 24px; }
+  h2 { font-size: clamp(46px, 13vw, 96px); } b { font-size: 28px; padding: 7px 36px; }
+  .santa-dogs { --at: 40% 52%; } .naughty-cat { --at: 30% 88%; }
+}
+@media (max-height: 480px) and (orientation: landscape) { a { gap: 6px; padding-top: 14px; } h2 { font-size: 46px; } p { font-size: 19px; } b { font-size: 25px; padding: 6px 32px; } }
+@media (prefers-reduced-motion: reduce) { a, a::before, b { transition: none; } }
+/* small screens: slide the picture along so Santa stands beside the button, not behind it */
+@media (orientation: portrait), (max-height: 480px) { .santa-dogs::before { inset: -3% -7% -32% -28%; } }
